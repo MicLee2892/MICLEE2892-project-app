@@ -2,37 +2,241 @@
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.App-link {
+  color: #61dafb;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
+/*  Splash / cover screen  */
+.splash-screen {
   background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
   color: white;
+  gap: 20px;
 }
 
-.App-link {
+.splash-screen h1 {
+  font-size: calc(10px + 4vmin);
+  margin: 0;
+}
+
+.splash-subtitle {
+  font-size: 1.2rem;
   color: #61dafb;
+  margin: 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.splash-start-btn {
+  padding: 15px 40px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  background-color: #61dafb;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.splash-start-btn:hover {
+  background-color: #4fc3e8;
+}
+
+/*  Game screen shell  */
+.App-header-bar {
+  background-color: #282c34;
+  color: white;
+  padding: 20px;
+}
+
+.App-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px;
+}
+
+/*  Race track  */
+/* Outer box; border color changes with race status (see .status-* below) */
+.track-container {
+  width: 90%;
+  max-width: 600px;
+  padding: 20px;
+  border: 2px dashed #61dafb;
+  border-radius: 8px;
+  transition: border-color 0.3s ease;
+}
+
+/* One row per racer (label + path) */
+.lane {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.lane:last-child {
+  margin-bottom: 0;
+}
+
+/* "You" / "CPU 1" text on the left of each lane */
+.lane-label {
+  width: 55px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* The horizontal bar a racer's dot travels along */
+.lane-path {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  background-color: #f0f0f0;
+  border-radius: 12px;
+}
+
+/* Checkered flag at the finish end of each lane */
+.finish-flag {
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+
+/* Base dot style; position (left %) is set inline per racer in RaceTrack.js */
+.racer-dot {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.5s ease;
+}
+
+/* Racer colors */
+.player-dot {
+  background-color: #61dafb;
+  box-shadow: 0 0 0 2px #21a1c4;
+}
+
+.cpu1-dot {
+  background-color: #ff6b6b;
+}
+
+.cpu2-dot {
+  background-color: #ffb300;
+}
+
+.cpu3-dot {
+  background-color: #9c6bff;
+}
+
+/*  Word input  */
+.word-input {
+  padding: 10px;
+  font-size: 1rem;
+  width: 300px;
+}
+
+/*  Start / Pause / Reset buttons  */
+.button-area {
+  display: flex;
+  gap: 15px;
+}
+
+.start-btn, .reset-btn, .pause-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/*  Status-based track border colors  */
+.status-ready {
+  border-color: #61dafb;
+}
+
+.status-racing {
+  border-color: #4caf50;
+}
+
+.status-paused {
+  border-color: #ffb300;
+}
+
+.status-text {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/*  Target word + typing feedback  */
+.target-word {
+  font-size: 1.1rem;
+}
+
+.input-feedback {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.input-feedback.incorrect {
+  color: #999;
+}
+
+/*  Winner message  */
+.winner-banner {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #4caf50;
+}
+
+/*  Accessibility  */
+/* Hides the input's <label> visually while keeping it readable by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*  Responsive layout (small screens)  */
+@media (max-width: 480px) {
+  .track-container {
+    width: 95%;
+    padding: 12px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .lane-label {
+    width: 42px;
+    font-size: 0.75rem;
+  }
+
+  .word-input {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .button-area {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .splash-screen h1 {
+    font-size: calc(8px + 6vmin);
   }
 }
