@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/MICLEE2892-project-app/static/css/main.a4fdf7c0.css",
+    "main.js": "/MICLEE2892-project-app/static/js/main.c0428355.js",
+    "static/js/453.79fa10ec.chunk.js": "/MICLEE2892-project-app/static/js/453.79fa10ec.chunk.js",
+    "index.html": "/MICLEE2892-project-app/index.html",
+    "main.a4fdf7c0.css.map": "/MICLEE2892-project-app/static/css/main.a4fdf7c0.css.map",
+    "main.c0428355.js.map": "/MICLEE2892-project-app/static/js/main.c0428355.js.map",
+    "453.79fa10ec.chunk.js.map": "/MICLEE2892-project-app/static/js/453.79fa10ec.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.a4fdf7c0.css",
+    "static/js/main.c0428355.js"
+  ]
+}
